@@ -1,0 +1,19 @@
+**/.vscode/
+
+# Rust build artifacts
+/target/
+
+# Local editor/agent state
+**/.claude
+**/.claude/
+**/.codex
+**/.codex/
+
+# Profiling and benchmark outputs
+/perf.data
+/flamegraph.svg
+/profile.json.gz
+
+# Local data files
+/kv.db
+/sift-128-euclidean.hdf5

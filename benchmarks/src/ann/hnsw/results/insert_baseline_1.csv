@@ -1,0 +1,4 @@
+distance,dataset_size,dim,runs,seed,segments,elapsed_seconds,total_seconds
+cosine,1000,1024,3,42,1,0.001130230,0.003390690
+cosine,10000,1024,3,42,1,0.011636723,0.034910168
+cosine,100000,1024,3,42,1,0.102266368,0.306799105

@@ -1,0 +1,10 @@
+[package]
+name = "hnsw"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossbeam-utils = "0.8.21"
+rand = "0.8"
+rayon = "1.11.0"
+simsimd = "6.5.13"

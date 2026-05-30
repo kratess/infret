@@ -1,0 +1,25 @@
+[package]
+name = "benchmarks"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+hnsw = { path = "../hnsw" }
+rand = "0.8"
+
+[[bin]]
+name = "hnsw_insert_benchmark"
+path = "src/ann/hnsw/insert_benchmark.rs"
+
+[[bin]]
+name = "hnsw_search_benchmark"
+path = "src/ann/hnsw/search_benchmark.rs"
+
+[[bin]]
+name = "hnsw_benchmark_suite"
+path = "src/ann/hnsw/benchmark_suite.rs"
+
+[[bin]]
+name = "hnsw_custom_benchmark"
+path = "src/ann/hnsw/custom_benchmark.rs"

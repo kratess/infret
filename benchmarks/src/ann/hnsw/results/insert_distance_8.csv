@@ -1,0 +1,13 @@
+sweep,sweep_value,distance,dataset_size,dim,runs,seed,segments,max_neighbours,max_neighbours_level0,def_neighbours,ef_construction,elapsed_seconds,total_seconds
+efconstruction,64,cosine,1000,1024,3,42,8,16,32,8,64,0.003347078,0.010041234
+efconstruction,64,cosine,10000,1024,3,42,8,16,32,8,64,0.096447178,0.289341533
+efconstruction,64,cosine,100000,1024,2,42,8,16,32,8,64,4.661138946,9.322277892
+efconstruction,64,dot,1000,1024,3,42,8,16,32,8,64,0.003028570,0.009085710
+efconstruction,64,dot,10000,1024,3,42,8,16,32,8,64,0.077599262,0.232797787
+efconstruction,64,dot,100000,1024,2,42,8,16,32,8,64,4.151611574,8.303223147
+efconstruction,64,euclidean,1000,1024,3,42,8,16,32,8,64,0.003035029,0.009105087
+efconstruction,64,euclidean,10000,1024,3,42,8,16,32,8,64,0.080230348,0.240691043
+efconstruction,64,euclidean,100000,1024,2,42,8,16,32,8,64,4.163148914,8.326297828
+efconstruction,64,manhattan,1000,1024,3,42,8,16,32,8,64,0.011797132,0.035391395
+efconstruction,64,manhattan,10000,1024,3,42,8,16,32,8,64,0.316793201,0.950379603
+efconstruction,64,manhattan,100000,1024,1,42,8,16,32,8,64,11.083436630,11.083436630

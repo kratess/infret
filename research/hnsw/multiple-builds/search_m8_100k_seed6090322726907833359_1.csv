@@ -1,0 +1,2 @@
+benchmark,distance,dataset_size,dim,query_count,seed,segments,max_neighbours,max_neighbours_level0,def_neighbours,ef_construction,k,efsearch,success,recall_percent,qps,elapsed_seconds
+custom,cosine,100000,1024,100000,6090322726907833359,1,16,32,8,64,1,32,40509,40.509000,23579.153726,4.241034312
