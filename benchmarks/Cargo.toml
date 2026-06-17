@@ -23,3 +23,11 @@ path = "src/ann/hnsw/benchmark_suite.rs"
 [[bin]]
 name = "hnsw_custom_benchmark"
 path = "src/ann/hnsw/custom_benchmark.rs"
+
+[[bin]]
+name = "hnsw_clustered_search_benchmark"
+path = "src/ann/hnsw/clustered_search_benchmark.rs"
+
+[[bin]]
+name = "hnsw_static_clustered_batch_benchmark"
+path = "src/ann/hnsw/static_clustered_batch_benchmark.rs"

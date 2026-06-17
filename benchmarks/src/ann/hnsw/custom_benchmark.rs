@@ -334,8 +334,11 @@ fn run_insert(config: InsertConfig) -> Result<(), Box<dyn Error>> {
     ensure_output_dir(&config.output_dir)?;
     let output_path = config.output_path();
     ensure_parent(&output_path)?;
-    let all_points =
-        dataset::normalized_points(config.max_dataset_size(), config.params.dim, config.params.seed);
+    let all_points = dataset::normalized_points(
+        config.max_dataset_size(),
+        config.params.dim,
+        config.params.seed,
+    );
 
     let mut output = BufWriter::new(File::create(&output_path)?);
     writeln!(
@@ -406,8 +409,11 @@ fn run_search(config: SearchConfig) -> Result<(), Box<dyn Error>> {
     ensure_output_dir(&config.output_dir)?;
     let output_path = config.output_path();
     ensure_parent(&output_path)?;
-    let all_points =
-        dataset::normalized_points(config.max_dataset_size(), config.params.dim, config.params.seed);
+    let all_points = dataset::normalized_points(
+        config.max_dataset_size(),
+        config.params.dim,
+        config.params.seed,
+    );
 
     let mut output = BufWriter::new(File::create(&output_path)?);
     writeln!(

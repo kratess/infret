@@ -73,13 +73,25 @@ struct Cli {
     dim: usize,
     #[arg(long, value_enum, default_value_t = CliDistance::Cosine)]
     distance: CliDistance,
-    #[arg(long = "insert-efconstruction-values", value_delimiter = ',', required = true)]
+    #[arg(
+        long = "insert-efconstruction-values",
+        value_delimiter = ',',
+        required = true
+    )]
     insert_efconstruction_values: Vec<usize>,
     #[arg(long = "insert-m-values", value_delimiter = ',', required = true)]
     insert_m_values: Vec<usize>,
-    #[arg(long = "search-efconstruction-values", value_delimiter = ',', required = true)]
+    #[arg(
+        long = "search-efconstruction-values",
+        value_delimiter = ',',
+        required = true
+    )]
     search_efconstruction_values: Vec<usize>,
-    #[arg(long = "search-efsearch-values", value_delimiter = ',', required = true)]
+    #[arg(
+        long = "search-efsearch-values",
+        value_delimiter = ',',
+        required = true
+    )]
     search_efsearch_values: Vec<usize>,
     #[arg(long = "search-m-values", value_delimiter = ',', required = true)]
     search_m_values: Vec<usize>,
@@ -270,13 +282,19 @@ impl Config {
     }
 
     fn insert_output_path(&self, sweep: Sweep) -> PathBuf {
-        self.output_dir
-            .join(format!("insert_{}_{}.csv", sweep_as_str(sweep), self.segments))
+        self.output_dir.join(format!(
+            "insert_{}_{}.csv",
+            sweep_as_str(sweep),
+            self.segments
+        ))
     }
 
     fn search_output_path(&self, sweep: Sweep) -> PathBuf {
-        self.output_dir
-            .join(format!("search_{}_{}.csv", sweep_as_str(sweep), self.segments))
+        self.output_dir.join(format!(
+            "search_{}_{}.csv",
+            sweep_as_str(sweep),
+            self.segments
+        ))
     }
 
     fn baseline_output_path(&self) -> PathBuf {
@@ -337,7 +355,11 @@ fn open_writer(path: &Path) -> Result<BufWriter<File>, Box<dyn Error>> {
     Ok(BufWriter::new(File::create(path)?))
 }
 
-fn measure_insert_baseline(points: &[Vec<f32>], max_repeats: usize, max_seconds: f64) -> (usize, f64, f64) {
+fn measure_insert_baseline(
+    points: &[Vec<f32>],
+    max_repeats: usize,
+    max_seconds: f64,
+) -> (usize, f64, f64) {
     let mut total_seconds = 0.0;
     let mut runs = 0;
 
@@ -468,7 +490,13 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
             &config.insert_m_values,
             &mut insert_m,
         )?;
-        run_search_efconstruction(&config, points, size, query_count, &mut search_efconstruction)?;
+        run_search_efconstruction(
+            &config,
+            points,
+            size,
+            query_count,
+            &mut search_efconstruction,
+        )?;
         run_search_efsearch(&config, points, size, query_count, &mut search_efsearch)?;
         run_search_m(&config, points, size, query_count, &mut search_m)?;
     }

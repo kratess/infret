@@ -1,0 +1,3 @@
+selected,attempt,method,distance,dataset_size,dim,query_count,seed,segments,clusters,searched_partitions,searched_clusters,max_neighbours,max_neighbours_level0,def_neighbours,ef_construction,k,ef_search,success,recall_percent,qps,elapsed_seconds
+true,1,normal_all_partitions,cosine,100000,1024,100000,42,8,8,8,0,32,64,16,64,1,32,99320,99.320000,1574.546951,63.510332264
+true,1,clustered_first_cluster,cosine,100000,1024,100000,42,8,8,0,1,32,64,16,64,1,32,97983,97.983000,13585.367069,7.360861101

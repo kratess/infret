@@ -37,6 +37,18 @@ Run one custom search:
 make -f benchmarks/src/ann/hnsw/Makefile custom-search
 ```
 
+Run the clustered static search analysis:
+
+```bash
+make -f benchmarks/src/ann/hnsw/Makefile clustered-search
+```
+
+Render the clustered winner-rank plot from an existing summary CSV:
+
+```bash
+make -f benchmarks/src/ann/hnsw/Makefile plot-clustered-search
+```
+
 ## Basic Terms
 
 `recall` means "how often search found the exact vector that was inserted".
@@ -130,6 +142,29 @@ Example at 100k vectors, `m=8`, `ef_search=32`:
 The 8-segment index is slower, but recall is higher. That happens because each segment is much smaller, so the same `ef_search` explores a larger part of each segment. The segment that owns the query vector only needs to find that exact vector; if it does, that result has distance zero and wins the final merge.
 
 Important: this is not the same as comparing two normal single-graph HNSW indexes. It compares one large graph with eight smaller graphs searched together.
+
+## Clustered Search
+
+The clustered search experiment is similar to segments, but segment membership comes from `k-means` instead of input order.
+
+Build uses one batch insert only:
+
+```text
+dataset -> k-means -> 8 clusters -> 8 inner HNSW indexes
+```
+
+Querying still searches every cluster. The experiment does not prune clusters yet.
+
+For each query it:
+
+```text
+1. ranks clusters by centroid distance
+2. searches all clusters
+3. merges all results
+4. records the centroid-rank of the cluster that produced the top result
+```
+
+The output plot shows how often the winning result came from rank 1, rank 2, rank 3, and so on. That is the signal for whether future cluster pruning is plausible.
 
 Current 100k search by `m`:
 

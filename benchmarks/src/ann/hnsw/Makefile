@@ -68,6 +68,22 @@ CUSTOM_QUERIES ?= $(QUERIES)
 CUSTOM_K ?= $(K)
 CUSTOM_EF_SEARCH ?= $(EF_SEARCH)
 
+CLUSTERED_SIZES ?= $(CUSTOM_SIZES)
+CLUSTERED_DIM ?= $(DIM)
+CLUSTERED_DISTANCE ?= $(DISTANCE)
+CLUSTERED_SEED ?= $(SEED)
+CLUSTERED_OUTPUT_NAME ?= clustered
+CLUSTERED_CLUSTERS ?= 8
+CLUSTERED_EF_CONSTRUCTION ?= $(CUSTOM_EF_CONSTRUCTION)
+CLUSTERED_DEF_NEIGHBOURS ?= $(CUSTOM_DEF_NEIGHBOURS)
+CLUSTERED_MAX_NEIGHBOURS ?= $(CUSTOM_MAX_NEIGHBOURS)
+CLUSTERED_MAX_NEIGHBOURS_LEVEL0 ?= $(CUSTOM_MAX_NEIGHBOURS_LEVEL0)
+CLUSTERED_LEVEL_MULTIPLIER ?= $(CUSTOM_LEVEL_MULTIPLIER)
+CLUSTERED_EXTEND_CANDIDATES ?= false
+CLUSTERED_KEEP_PRUNED_CONNECTIONS ?= false
+CLUSTERED_K ?= $(K)
+CLUSTERED_EF_SEARCH ?= $(EF_SEARCH)
+
 INSERT_BOOL_FLAGS = \
 	$(if $(filter true,$(INSERT_EXTEND_CANDIDATES)),--extend-candidates) \
 	$(if $(filter true,$(INSERT_KEEP_PRUNED_CONNECTIONS)),--keep-pruned-connections)
@@ -90,7 +106,15 @@ CUSTOM_BOOL_FLAGS = \
 CUSTOM_LEVEL_MULTIPLIER_FLAG = \
 	$(if $(filter-out null,$(strip $(CUSTOM_LEVEL_MULTIPLIER))),--level-multiplier $(CUSTOM_LEVEL_MULTIPLIER))
 
+CLUSTERED_BOOL_FLAGS = \
+	$(if $(filter true,$(CLUSTERED_EXTEND_CANDIDATES)),--extend-candidates) \
+	$(if $(filter true,$(CLUSTERED_KEEP_PRUNED_CONNECTIONS)),--keep-pruned-connections)
+
+CLUSTERED_LEVEL_MULTIPLIER_FLAG = \
+	$(if $(filter-out null,$(strip $(CLUSTERED_LEVEL_MULTIPLIER))),--level-multiplier $(CLUSTERED_LEVEL_MULTIPLIER))
+
 .PHONY: all insert-all search-all plot-all plot-insert-all plot-search-all \
+	clustered-search plot-clustered-search \
 	insert-distance plot-insert-distance \
 	plot-insert-ef-construction plot-insert-m \
 	plot-search-ef-construction plot-search-ef-search plot-search-m \
@@ -300,3 +324,28 @@ custom-search:
 		--queries $$query_count \
 		--k $(CUSTOM_K) \
 		--ef-search $(CUSTOM_EF_SEARCH)
+
+clustered-search:
+	echo "[clustered-search] output=$(CLUSTERED_OUTPUT_NAME) clusters=$(CLUSTERED_CLUSTERS) sizes=$(CLUSTERED_SIZES) seed=$(CLUSTERED_SEED)"; \
+	cargo run --release -p benchmarks --bin hnsw_clustered_search_benchmark -- \
+		--sizes $(CLUSTERED_SIZES) \
+		--dim $(CLUSTERED_DIM) \
+		--distance $(CLUSTERED_DISTANCE) \
+		--ef-construction $(CLUSTERED_EF_CONSTRUCTION) \
+		--def-neighbours $(CLUSTERED_DEF_NEIGHBOURS) \
+		--max-neighbours $(CLUSTERED_MAX_NEIGHBOURS) \
+		--max-neighbours-level0 $(CLUSTERED_MAX_NEIGHBOURS_LEVEL0) \
+		$(CLUSTERED_LEVEL_MULTIPLIER_FLAG) \
+		$(CLUSTERED_BOOL_FLAGS) \
+		--clusters $(CLUSTERED_CLUSTERS) \
+		--seed $(CLUSTERED_SEED) \
+		--output-dir $(OUTPUT_DIR) \
+		--output-name $(CLUSTERED_OUTPUT_NAME) \
+		--k $(CLUSTERED_K) \
+		--ef-search $(CLUSTERED_EF_SEARCH)
+
+plot-clustered-search:
+	echo "[plot-clustered-search] input=$(OUTPUT_DIR)/clustered_search_$(CLUSTERED_OUTPUT_NAME)_summary.csv"; \
+	MPLCONFIGDIR=$(MPLCONFIGDIR) python3 $(SCRIPTS_DIR)/plot_clustered_winner_rank.py \
+		--input $(OUTPUT_DIR)/clustered_search_$(CLUSTERED_OUTPUT_NAME)_summary.csv \
+		--output $(PLOTS_DIR)/clustered_search_$(CLUSTERED_OUTPUT_NAME)_winner_rank.png
